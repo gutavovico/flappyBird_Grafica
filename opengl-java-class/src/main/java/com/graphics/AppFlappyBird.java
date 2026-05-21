@@ -41,6 +41,7 @@ public class AppFlappyBird {
     // BIRD_ANCHO tambien revisa colisionaConTuberia porque usa esa caja.
     private static final float BIRD1_X = -0.48f;
     private static final float BIRD2_X = -0.36f;
+    private static final float BIRD3_X = -0.58f;
     private static final float BIRD1_Y_INICIAL = 0.14f;
     private static final float BIRD2_Y_INICIAL = -0.14f;
     // Tamano del pajaro.
@@ -81,12 +82,14 @@ public class AppFlappyBird {
     // tuberias siguen siendo compartidas por ambos.
     private final Jugador jugador1 = new Jugador("P1", BIRD1_X, BIRD1_Y_INICIAL, false);
     private final Jugador jugador2 = new Jugador("P2", BIRD2_X, BIRD2_Y_INICIAL, true);
+    private final Jugador jugador3 = new Jugador("P2", BIRD3_X, BIRD2_Y_INICIAL, false);
     private float timerSpawn;
 
     private boolean started;
     private boolean gameOver;
     private boolean prevSpace;
     private boolean prevP2Salto;
+    private boolean prevP3Salto;
     private boolean prevR;
 
     // Lista de obstaculos activos.
@@ -336,6 +339,7 @@ public class AppFlappyBird {
         // definida en el constructor de cada Jugador.
         jugador1.reset();
         jugador2.reset();
+        jugador3.reset();
         timerSpawn = 0.0f;
         started = false;
         gameOver = false;
@@ -377,6 +381,13 @@ public class AppFlappyBird {
             saltarJugador(jugador2);
         }
         prevP2Salto = p2SaltoAhora;
+
+        // jugador 3 juega con P
+        boolean p3SaltoAhora = GLFW.glfwGetKey(window, GLFW.GLFW_KEY_P) == GLFW.GLFW_PRESS;
+        if (p3SaltoAhora && !prevP3Salto) {
+            saltarJugador(jugador3);
+        }
+        prevP3Salto = p3SaltoAhora;
 
         boolean rAhora = GLFW.glfwGetKey(window, GLFW.GLFW_KEY_R) == GLFW.GLFW_PRESS;
         if (rAhora && !prevR && gameOver) {
@@ -432,7 +443,8 @@ public class AppFlappyBird {
 
         actualizarJugador(jugador1, dt);
         actualizarJugador(jugador2, dt);
-        if (finalizarSiAmbosMuertos()) {
+        actualizarJugador(jugador3, dt);
+        if (finalizarSiAmbosMuertos() || jugador1.puntaje == 1 || jugador2.puntaje == 10 || jugador3.puntaje == 4) {
             return;
         }
 
@@ -454,9 +466,11 @@ public class AppFlappyBird {
 
             actualizarPuntaje(t, jugador1);
             actualizarPuntaje(t, jugador2);
+            actualizarPuntaje(t, jugador3);
 
             revisarColisionConTuberia(jugador1, t);
             revisarColisionConTuberia(jugador2, t);
+            revisarColisionConTuberia(jugador3, t);
             if (finalizarSiAmbosMuertos()) {
                 return;
             }
@@ -559,7 +573,7 @@ public class AppFlappyBird {
     private boolean finalizarSiAmbosMuertos() {
         // Punto central de la regla de modo dos jugadores: la partida termina
         // solamente cuando ya no queda ningun jugador vivo.
-        if (!jugador1.vivo && !jugador2.vivo) {
+        if (!jugador1.vivo && !jugador2.vivo && !jugador3.vivo) {
             gameOver = true;
             actualizarTitulo();
             return true;
@@ -716,8 +730,9 @@ public class AppFlappyBird {
         // Dibujar ambos jugadores: P1 amarillo, P2 rojo.
         dibujarJugador(jugador1, tiempo);
         dibujarJugador(jugador2, tiempo);
+        dibujarJugador(jugador3, tiempo);
 
-        interfazFB.dibujarHUD(jugador1.puntaje, jugador1.vivo, jugador2.puntaje, jugador2.vivo,
+        interfazFB.dibujarHUD3(jugador1.puntaje, jugador1.vivo, jugador2.puntaje, jugador2.vivo,jugador3.puntaje,jugador3.vivo, 
                 porcentajeVelocidadActual());
         if (!started) {
             interfazFB.dibujarPantallaInicio();

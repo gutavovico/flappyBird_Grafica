@@ -176,7 +176,7 @@ public class AppDibujoPajaro {
             boolean jugadorRojo) {
         float celdaAncho = ancho / COLUMNAS;
         float celdaAlto = alto / FILAS;
-        float rotacion = limitar(velocidadY * 0.82f, -0.98f, 0.90f);
+        float rotacion = limitar(velocidadY * 0.22f, -0.38f, 0.30f);
         float impulsoNormalizado = limitar(velocidadY / impulsoSalto, 0.0f, 1.0f);
         float oscilacionAla = (float) Math.sin(tiempoAnimacion * 18.0f) * celdaAlto * 0.90f;
         float alaOffsetY = oscilacionAla + impulsoNormalizado * celdaAlto * 1.10f;
@@ -184,6 +184,27 @@ public class AppDibujoPajaro {
         GL30.glBindVertexArray(vao);
         dibujarSprite(CUERPO_SPRITE, x, y, celdaAncho, celdaAlto, rotacion, 0.0f, 0.0f, jugadorRojo);
         dibujarSprite(ALA_SPRITE, x, y, celdaAncho, celdaAlto, rotacion, 0.0f, alaOffsetY, jugadorRojo);
+    }
+
+    public void dibujarB(
+            float x,
+            float y,
+            float ancho,
+            float alto,
+            float velocidadY,
+            float impulsoSalto,
+            float tiempoAnimacion,
+            boolean jugadorOrange) {
+        float celdaAncho = ancho / COLUMNAS;
+        float celdaAlto = alto / FILAS;
+        float rotacion = limitar(velocidadY * 0.22f, -0.38f, 0.30f);
+        float impulsoNormalizado = limitar(velocidadY / impulsoSalto, 0.0f, 1.0f);
+        float oscilacionAla = (float) Math.sin(tiempoAnimacion * 18.0f) * celdaAlto * 0.90f;
+        float alaOffsetY = oscilacionAla + impulsoNormalizado * celdaAlto * 1.10f;
+
+        GL30.glBindVertexArray(vao);
+        dibujarSprite(CUERPO_SPRITE, x, y, celdaAncho, celdaAlto, rotacion, 0.0f, 0.0f, jugadorOrange);
+        dibujarSprite(ALA_SPRITE, x, y, celdaAncho, celdaAlto, rotacion, 0.0f, alaOffsetY, jugadorOrange);
     }
 
     /**

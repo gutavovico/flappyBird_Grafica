@@ -1,5 +1,11 @@
 # OpenGL Java Class (LWJGL)
 
+## 1) NOMBRE
+- GUSTAVO ANTONIO SANDOVAL SANCHEZ
+
+## 2) COMPILADO
+- mvn clean compile exec:exec "-DmainClass=com.graphics.AppFlappyBird"
+
 Proyecto base de OpenGL en Java usando **LWJGL + GLFW**, con dos entradas:
 
 - `com.graphics.App` (triángulo básico)

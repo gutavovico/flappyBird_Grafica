@@ -73,6 +73,40 @@ public class AppInterfazFB {
         dibujarTextoCentrado(velocidadPorcentaje + "%", 0.0f, 0.925f, HUD_PUNTAJE_PIXEL, 0.86f, 0.98f, 1.00f);
     }
 
+    public void dibujarHUD3(
+            int puntajeP1,
+            boolean vivoP1,
+            int puntajeP2,
+            boolean vivoP2,
+            int puntajeP3,
+            boolean vivoP3,
+            int velocidadPorcentaje) {
+        String textoP1 = "P1 " + puntajeP1;
+        float textoP1X = -0.93f;
+        dibujarTexto(textoP1, textoP1X, 0.925f, HUD_PUNTAJE_PIXEL, 1.00f, 0.84f, 0.18f);
+        if (!vivoP1) {
+            dibujarTexto("KO", textoP1X + anchoTexto(textoP1, HUD_PUNTAJE_PIXEL) + HUD_KO_SEPARACION_X,
+                    0.925f, HUD_PUNTAJE_PIXEL, 1.00f, 0.25f, 0.20f);
+        }
+
+        String textoP2 = "P2 " + puntajeP2;
+        float textoP2X = 0.47f;
+        dibujarTexto(textoP2, textoP2X, 0.925f, HUD_PUNTAJE_PIXEL, 1.00f, 0.28f, 0.22f);
+        if (!vivoP2) {
+            dibujarTexto("KO", textoP2X + anchoTexto(textoP2, HUD_PUNTAJE_PIXEL) + HUD_KO_SEPARACION_X,
+                    0.925f, HUD_PUNTAJE_PIXEL, 1.00f, 0.25f, 0.20f);
+        }
+
+
+        String textoP3 = "P3 " + puntajeP3;
+        float textoP3X = -0.93f;
+        dibujarTexto(textoP3, textoP3X, 0.825f, HUD_PUNTAJE_PIXEL, 1.00f, 0.28f, 0.22f);
+        if (!vivoP3) {
+            dibujarTexto("KO", textoP3X + anchoTexto(textoP3, HUD_PUNTAJE_PIXEL) + HUD_KO_SEPARACION_X,
+                    0.825f, HUD_PUNTAJE_PIXEL, 1.00f, 0.25f, 0.20f);
+        }
+        dibujarTextoCentrado(velocidadPorcentaje + "%", 0.0f, 0.925f, HUD_PUNTAJE_PIXEL, 0.86f, 0.98f, 1.00f);
+    }
     /**
      * Pantalla de inicio tipo "Get Ready".
      *
